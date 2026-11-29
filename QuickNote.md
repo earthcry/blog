@@ -1,7 +1,7 @@
 
 备份策略
 
-关键配置文件：sudo cp -r /etc /backup/etc-$(date +%F)
+关键配置文件：sudo scp -r /etc /backup/etc-$(date +%F)
 使用timeshift或rsnapshot创建完整系统快照
 
 ### SSD UFS eMMC
@@ -21,6 +21,8 @@ nand flash
 崇博无烟柴火炉
 巴马
 
+
+今天有酸浆黑豆豆腐  天气凉了，可以少放个冰块，多放2两豆腐，实际收到2.2斤
 
 
 
@@ -57,5 +59,7 @@ nand flash
 - 写人物，以人物由坏变好、由弱变强发展为主线。
 - 环境决定发展方式。题材背景与人物性格相成。
 
-
+### etar 
+- caldav
+- webdav : 
 
