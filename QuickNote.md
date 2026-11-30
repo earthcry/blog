@@ -61,5 +61,14 @@ nand flash
 
 ### etar 
 - caldav
-- webdav : 
+- webdav : Web-based Distributed Authoring and Versioning
+- 
 
+
+### openapk
+git clone https://gitcode.com/gh_mirrors/op/openapk
+
+
+
+venv 保证的是「Python 包别打架」，不是「整机环境一致」。
+ Docker 不是完整虚拟机。它一般不自带独立内核，而是共享宿主机内核。
