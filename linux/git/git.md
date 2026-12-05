@@ -428,8 +428,9 @@ git config --global alias.last 'log -1' // --global: all repos of user.
 ### source tree
 
 4. git on #server
-
-install git
+env:
+install git openssh-server, open port 22 9418
+git setup:
 adduser git
 id_rsa.pub authorized_keys
 /srv/sample.git
@@ -439,7 +440,17 @@ sudo chown -R git:git sample.git
 vim /etc/passwd
 git:x:...:/bin/git-shell
 
-
+怎么配置 Git 服务核心
+‌创建专用 git 用户‌：执行sudo adduser git并设置密码，用于隔离权限。‌‌
+‌初始化裸仓库‌：裸仓库不含工作目录，专为服务器设计。
+创建目录：sudo mkdir -p /var/git/repos
+赋权：sudo chown git:git /var/git/repos
+初始化：sudo -u git git init --bare /var/git/repos/myproject.git‌‌
+‌配置 SSH 密钥访问‌：
+客户端生成密钥：ssh-keygen -t ed25519
+上传公钥到服务器：ssh-copy-id git@服务器 IP
+设置权限：.ssh目录 700，authorized_keys 文件 600。‌‌
+‌限制 git 用户权限‌：修改/etc/passwd，将 git 用户的 shell 改为/usr/bin/git-shell，防止登录服务器主 shell。‌‌
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 ### protocols

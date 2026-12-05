@@ -1,4 +1,30 @@
 
+
+
+### docker
+
+1. 安装docker
+apk add docker docker-cli-compose
+
+2. 启动 Docker 服务（立即启动
+
+rc-service docker start
+
+
+4. 设置 Docker 开机自启
+rc-update add docker default
+
+
+1. 验证安装和状态
+
+rc-service docker status
+
+rc-update show | grep docker
+
+
+
+
+
 ### ‌Adb # Fastboot
 ```
 apk add android-tools
@@ -118,5 +144,9 @@ Alpine Linux，就是刻意绕开了GNU生态的典型发行版：它不用glibc
 系统底层核心编译工具庫。
 一个轻量、快速、简单且免费的开源C标准库实现，
 musl是一个开源的C标准库实现，HarmonyOS采用musl作为C标准库。
+
+
+
+
 
 

@@ -7,7 +7,10 @@
 python --version
 build-essential
 sudo apt install python3 python3-pip python3-dev python3-venv
-pip3 config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
+pip3 config set global.index-url
+
+apk add py3-pip //alpine
+ https://pypi.tuna.tsinghua.edu.cn/simple
  https://mirrors.aliyun.com/pypi/simple/ 
  https://pypi.mirrors.ustc.edu.cn/simple/ 
 
