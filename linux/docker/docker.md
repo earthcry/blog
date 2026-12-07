@@ -1,12 +1,20 @@
 
 
-docker 
+# docker 
 
+### docker && vm
+venv 保证的是「Python 包别打架」，不是「整机环境一致」。
+Docker 不是完整虚拟机。它一般不自带独立内核，而是共享宿主机内核。
 
+###URL 
 hub.docker.com
-earthcry.163.com-88
+docker.1ms.run
+earthcry@163.com-88
 github.com-88
 
+###配置 Docker 的镜像地址。
+ - 配置镜像文件加速拉取的地址。
+ - 配置镜像容器内上网加速的地址。 
 
 
 ## docker syncthing deploy
@@ -50,6 +58,26 @@ docer run -it ubuntu bash
 ## usage
 
 
+基础命令怎么用
+学会这几个命令就能应付大部分场景：
+
+‌拉取镜像‌：docker pull 镜像名：版本号，不写版本号默认拉最新的。
+‌启动容器‌：docker run -d --name 容器名 -p 主机端口：容器端口 镜像名
+‌查看容器‌：docker ps 看运行中的，docker ps -a 看所有的。
+‌停止/启动‌：docker stop 容器名 停止，docker start 容器名 重新启动。
+‌查看镜像‌：docker images 列出本地所有镜像。
+‌删除容器/镜像‌：docker rm 容器名、docker rmi 镜像名
+
+阿里云网盘
+docker run -d --name=aliyundrive-webdav --restart=unless-stopped -p 8080:8080 \
+  -v /etc/aliyundrive-webdav/:/etc/aliyundrive-webdav/ \
+  -e REFRESH_TOKEN='  在这里填你获得的token  ' \
+  -e WEBDAV_AUTH_USER=admin \
+  -e WEBDAV_AUTH_PASSWORD=admin \
+  messense/aliyundrive-webdav
+
+
+
 ## create image
  * dockerfile
  * container commit
@@ -61,10 +89,6 @@ FROM: bootfs/rootfs/appenginefs/
 bootfs: core
 rootfs: ubuntu,centos,debian
 appEngineFs: node,php,python,
-
-
-
-
 
 
 
@@ -187,13 +211,36 @@ docker可以使用docker build工具链将应用和所有依赖整个安装到�
 
 https://www.cnblogs.com/wanlei/p/10757524.html
 
- Docker介绍及使用
+##  Docker介绍及使用
+
+### 软件分发部署的难题。
+
+不同的计算机有不同的环境，软件依赖的环境。环境配置很麻烦，不同的环境要进行不同的配置，大大提高了部署成本。
+
+### 虚拟机
+
+虚拟机就是软件带环境部署的一种方案。它可以在一种系统里运行另一种系统。对于底层系统来说，虚拟机就是一个普通文件。删除与否与其他部分没有影响。
+用户可以通过虚拟机还原软件的原始环境。
+但虚拟机是一个完整的系统，资源占用多，启动慢，步骤多。
+
+### Linux 容器
+
+Linux 的容器只对“进程”进行隔离。只包容需要的资源，不像虚拟机要整个系统。
+
 什么是容器？#
 
-容器就是在隔离的环境运行的一个进程，如果进程停止，容器就会销毁。隔离的环境拥有自己的系统文件，ip地址，主机名等，kvm虚拟机，linux，系统文件
+就是在隔离的环境运行的一个进程，如果进程停止，容器就会销毁。隔离的环境拥有自己的系统文件，ip地址，主机名等，kvm虚拟机，linux，系统文件
 
 程序：代码，命令
-进程：正在运行的程序
+进程：正在运行进行的的程序
+
+### Docker
+
+Docker 是对 Linux 容器的一种封装。提供简单易用的容器使用接口。
+
+Docker 将应用程序与该程序的依赖，打包在一个文件里面。运行这个文件，就会生成一个虚拟容器。程序在这个虚拟容器里运行，就好像在真实的物理机上运行一样。有了 Docker，就不用担心环境问题。
+
+总体来说，Docker 的接口相当简单，用户可以方便地创建和使用容器，把自己的应用放入容器。容器还可以进行版本管理、复制、分享、修改，就像管理普通的代码一样。
 
 docker的主要目标是"Build,Ship and Run any App,Angwhere",构建，运输，处处运行
 部署服务，环境问题
@@ -204,6 +251,7 @@ docker是一种软件的打包技术
 
 构建：做一个docker镜像
 运输：docker pull
+部署：把一个 Docker 服务镜像安装配置到服务器上，让它跑起来。
 运行：启动一个容器
 每一个容器，他都有自己的系统文件rootfs.
 
@@ -219,15 +267,7 @@ docker的主要组成部分#
 docker是传统的CS架构分为docker client和docker server,像Mysql一样
 docker主要组件有：镜像、容器、仓库, 网络，存储
 
-模型moxing
 
-近义词 模子
-反义词 实物
-
-模板  mú bǎn 
-近义词 样板
-
-module mode 
 
 Docker 入门教程
 
@@ -324,4 +364,171 @@ docker container cp xxxid:/path/to/file .
 
 
 
+### docker安装
+https://docs.docker.com/engine/install/
+The unofficial packages to uninstall are:
+需要卸载的非官方软件包有：
 
+    docker.io
+    docker-compose
+    docker-doc
+    docker-buildx
+    podman-docker
+
+Install  安装
+/Debian
+Install Docker Engine on Debian
+在 Debian 上安装 Docker Engine
+
+Learn how to install Docker Engine on Debian. These instructions cover the different installation methods, how to uninstall, and next steps.
+了解如何在 Debian 上安装 Docker Engine。这些指南涵盖了不同的安装方法、卸载方法以及后续操作步骤。
+
+To get started with Docker Engine on Debian, make sure you meet the prerequisites, and then follow the installation steps.
+要在 Debian 上开始使用 Docker Engine，请先确保满足前置条件，然后再按照安装步骤进行操作。
+Prerequisites  先决条件
+Firewall limitations  防火墙限制
+
+
+Uninstall old versions  卸载旧版本
+
+Before you can install Docker Engine, you need to uninstall any conflicting packages.
+在安装 Docker Engine 之前，需要先卸载任何冲突的软件包。
+
+Your Linux distribution may provide unofficial Docker packages, which may conflict with the official packages provided by Docker. You must uninstall these packages before you install the official version of Docker Engine.
+您的 Linux 发行版可能提供非官方的 Docker 包，这些包可能会与 Docker 提供的官方包产生冲突。在安装官方版本的 Docker Engine 之前，必须先卸载这些非官方包。
+
+The unofficial packages to uninstall are:
+需要卸载的非官方软件包有：
+
+    docker.io
+    docker-compose
+    docker-doc
+    docker-buildx
+    podman-docker
+
+Moreover, Docker Engine depends on containerd and runc. Docker Engine bundles these dependencies as one bundle: containerd.io. If you have installed the containerd or runc previously, uninstall them to avoid conflicts with the versions bundled with Docker Engine.
+此外，Docker Engine 依赖于 containerd 和 runc 。Docker Engine 会将这些依赖项打包成一个整体： containerd.io 。如果您之前已经安装了 containerd 或 runc ，请将其卸载，以避免与 Docker Engine 所包含的版本发生冲突。
+
+Run the following command to uninstall all conflicting packages:
+运行以下命令以卸载所有冲突的软件包：
+
+
+images, containers, volumes, and networks stored in /var/lib/docker/ aren't automatically removed when you uninstall Docker. If you want to start with a clean installation, and prefer to clean up any existing data, read the uninstall Docker Engine section.
+存储在 /var/lib/docker/ 中的镜像、容器、卷以及网络，在卸载 Docker 时并不会被自动删除。如果您希望从干净的状态开始安装，并且想要清除所有现有数据，请阅读“卸载 Docker 引擎”相关章节。
+
+install mode:
+- docker desktop
+- Docker apt repository
+- menually
+- script
+
+pkges:
+sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+
+verify:
+sudo docker run hello-world
+
+docker 用户组虽然存在，但其中没有用户。因此，您需要使用 sudo 来执行 Docker 命令。
+
+### Docker 配置。
+https://docs.docker.com/engine/install/linux-postinstall/
+
+
+### 阮一峰 Docker 教程。
+image 是二进制文件。
+
+容器文件
+image 文件生成的容器实例，本身也是一个文件，称为容器文件。也就是说，一旦容器生成，就会同时存在两个文件： image 文件和容器文件。而且关闭容器并不会删除容器文件，只是容器停止运行而已。
+
+在项目的根目录下，新建一个文本文件 Dockerfile，写入下面的内容。
+
+```
+FROM node:8.4
+COPY . /app
+WORKDIR /app
+RUN npm install --registry=https://registry.npm.taobao.org
+EXPOSE 3000
+
+```
+上面代码一共五行，含义如下。
+
+```
+- FROM node:8.4：该 image 文件继承官方的 node image，冒号表示标签，这里标签是8.4，即8.4版本的 node。
+- COPY . /app：将当前目录下的所有文件（除了.dockerignore排除的路径），都拷贝进入 image 文件的/app目录。
+- WORKDIR /app：指定接下来的工作路径为/app。
+- RUN npm install：在/app目录下，运行npm install命令安装依赖。注意，安装后所有的依赖，都将打包进入 image 文件。
+- EXPOSE 3000：将容器 3000 端口暴露出来， 允许外部连接这个端口。
+
+```
+10.2 创建 image 文件
+
+```
+docker image build -t koa-demo:0.0.1 .
+```
+-t参数用来指定 image 文件的名字，后面还可以用冒号指定标签。如果不指定，默认的标签就是latest。最后的那个点表示 Dockerfile 文件所在的路径，上例是当前路径，所以是一个点。
+
+10.3 生成容器
+docker container run命令会从 image 文件生成容器。
+
+```
+$ docker container run -p 8000:3000 -it koa-demo:0.0.1 /bin/bash
+
+```
+
+```
+- -p参数：容器的 3000 端口映射到本机的 8000 端口。
+- -it参数：容器的 Shell 映射到当前的 Shell，然后你在本机窗口输入的命令，就会传入容器。
+- koa-demo:0.0.1：image 文件的名字（如果有标签，还需要提供标签，默认是 latest 标签）。
+- /bin/bash：容器启动以后，内部第一个执行的命令。这里是启动 Bash，保证用户可以使用 Shell。
+
+```
+如果一切正常，运行上面的命令以后，就会返回一个命令行提示符。
+
+```
+root@66d80f4aaf1e:/app#
+```
+这表示你已经在容器里面了，返回的提示符就是容器内部的 Shell 提示符。
+
+执行启动程序命令。这时，Koa 框架已经运行起来了。打开本机的浏览器，访问 http://127.0.0.1:8000，网页显示"Not Found"，这是因为这个 demo 没有写路由。
+
+这个例子中，Node 进程运行在 Docker 容器的虚拟环境里面，进程接触到的文件系统和网络接口都是虚拟的，与本机的文件系统和网络接口是隔离的，因此需要定义容器与物理机的端口映射（map）。
+
+现在，在容器的命令行，按下 Ctrl + c 停止 Node 进程，然后按下 Ctrl + d （或者输入 exit）退出容器。此外，也可以用docker container kill终止容器运行。
+
+容器停止运行之后，并不会消失，用下面的命令删除容器文件。
+
+10.4 CMD 命令
+上一节的例子里面，容器启动以后，需要手动输入命令node demos/01.js。我们可以把这个命令写在 Dockerfile 里面，这样容器启动以后，这个命令就已经执行了，不用再手动输入了。
+
+```
+...
+EXPOSE 3000
+CMD node demos/01.js
+```
+上面的 Dockerfile 里面，多了最后一行CMD node demos/01.js，它表示容器启动后自动执行node demos/01.js。
+
+你可能会问，RUN命令与CMD命令的区别在哪里？简单说，RUN命令在 image 文件的构建阶段执行，执行结果都会打包进入 image 文件；CMD命令则是在容器启动后执行。另外，一个 Dockerfile 可以包含多个RUN命令，但是只能有一个CMD命令。
+
+注意，指定了CMD命令以后，docker container run命令就不能附加命令了（比如前面的/bin/bash），否则它会覆盖CMD命令。现在，启动容器可以使用下面的命令。
+
+
+10.5 发布 image 文件
+docker container logs命令用来查看 docker 容器的输出，即容器里面 Shell 的标准输出。如果docker run命令运行容器的时候，没有使用-it参数，就要用这个命令查看输出。
+
+
+$ docker container logs [containerID]
+（4）docker container exec
+
+docker container exec命令用于进入一个正在运行的 docker 容器。如果docker run命令运行容器的时候，没有使用-it参数，就要用这个命令进入容器。一旦进入了容器，就可以在容器的 Shell 执行命令了。
+
+
+$ docker container exec -it [containerID] /bin/bash
+（5）docker container cp
+
+docker container cp命令用于从正在运行的 Docker 容器里面，将文件拷贝到本机。下面是拷贝到当前目录的写法。
+
+
+$ docker container cp [containID]:[/path/to/file] .
+非常感谢你一直读到了这里，这个系列还有下一篇，介绍如何使用 Docker 搭建真正的网站，欢迎继续阅读。
+
+（完）

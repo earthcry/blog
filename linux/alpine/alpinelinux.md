@@ -1,35 +1,104 @@
 
 
 
-### docker
+
+
+
+
+
+### 
+
+
+
+### Docker使用
+[docker](../docker/docker.md)
+
+### Alpinelinux Docker 安装配置
+
+https://wiki.alpinelinux.org/wiki/docker
 
 1. 安装docker
-apk add docker docker-cli-compose
+apk add docker
 
 2. 启动 Docker 服务（立即启动
 
 rc-service docker start
 
 
-4. 设置 Docker 开机自启
-rc-update add docker default
+3. 设置 Docker 开机自启
+rc-update add docker default/boot
 
 
-1. 验证安装和状态
+验证安装和状态
 
 rc-service docker status
 
 rc-update show | grep docker
 
 
+4. Docker as root  以 root 身份使用 Docker
+** 权限报错‌：**
+把当前用户加入 docker 组，执行
+ docker ps
+ addgroup ${USER} docker
+docker ps
+
+5. docker compose
+
+compose安排运行管理多个容器
+```
+apk add docker-cli-compose
+```
+Isolate containers with a user namespace
+使用用户命名空间隔离容器
+```
+sudo adduser -SDH -h /dev/null -s /sbin/nologin dockremap
+sudo addgroup -S dockremap
+sudo echo dockremap:$(cat /etc/passwd|grep dockremap|cut -d: -f3):65536 >> /etc/subuid
+sudo echo dockremap:$(cat /etc/passwd|grep dockremap|cut -d: -f4):65536 >> /etc/subgid
+
+```
+add to /etc/docker/daemon.json  添加到 /etc/docker/daemon.json 
+
+```
+{  
+        "userns-remap": "dockremap"
+}
+
+```
+You may also consider these options :
+您也可以考虑这些选项：
+```
+       "experimental": false,
+       "live-restore": true,
+       "ipv6": false,
+       "icc": false,
+       "no-new-privileges": false
+```
+
+
+
+** 镜像： **
+国内用户必做‌：配置镜像加速器，不然拉取镜像会很慢。
+编辑 /etc/docker/daemon.json，添加镜像源地址。
+https://docker.1ms.run
+
+```
+{
+  "registry-mirrors": ["http://hub-mirror.c.163.com"]
+}
+```
+然后重启 Docker 服务生效。‌‌
+docker pull ...
 
 
 
 ### ‌Adb # Fastboot
 ```
 apk add android-tools
+platform-tools
 ```
-### Install 
+### Install Alpinelinux
 
 在 Linux 或 macOS 上用 lsblk 或 diskutil list 看当前挂载的磁盘，插上读卡器之后再执行一次，多出来的那个就是目标设备。
 

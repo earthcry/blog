@@ -59,14 +59,6 @@ nand flash
 - 写人物，以人物由坏变好、由弱变强发展为主线。
 - 环境决定发展方式。题材背景与人物性格相成。
 
-### etar 
-- caldav
-- webdav : Web-based Distributed Authoring and Versioning
-- 
-
-
-venv 保证的是「Python 包别打架」，不是「整机环境一致」。
-Docker 不是完整虚拟机。它一般不自带独立内核，而是共享宿主机内核。
 
 
 
@@ -118,3 +110,22 @@ Docker 不是完整虚拟机。它一般不自带独立内核，而是共享宿�
 干力气活更不能赔本。
 活多的时候，歇不过来，身体没有得到到位的自我修复。时间久了会留下严重的伤害。补不回来。严重的时候，花多少钱都补不回来。
 赚钱寥寥的活，就不要去干了。至少耽搁休息的时间。同样的时间去干别的活，会赚的更多。
+
+
+部件化
+
+### 网盘 Nas
+网络附加存储。NAS，Net Attached Storage.
+
+挂载网盘
+
+
+
+客户端兼容性\nRadicale与众多客户端完美兼容：\n\n日历客户端：Apple Calendar、Thunderbird Lightning、Evolution\n联系人客户端：Apple Contacts、Thunderbird Address Book\n移动端应用：DAVx⁵、CalDAV-Sync
+
+
+### 社交需求，生产、学习、消费。交流。
+
+“年轻的程序员刚从学校毕业，横跨整个国家，搬到一个没有熟人的新地方，基本上出于孤独，他们只好每天工作12个小时以上。 所以毫不奇怪地，那么多的程序员都非常渴望多一点人际交往，他们涌向在线社区，比如聊天室、论坛、开源项目和网络游戏。”
+
+
