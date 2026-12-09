@@ -129,3 +129,11 @@ nand flash
 “年轻的程序员刚从学校毕业，横跨整个国家，搬到一个没有熟人的新地方，基本上出于孤独，他们只好每天工作12个小时以上。 所以毫不奇怪地，那么多的程序员都非常渴望多一点人际交往，他们涌向在线社区，比如聊天室、论坛、开源项目和网络游戏。”
 
 
+https://www.baidu.com/s?ie=utf-8&wd=%s
+
+
+### nura for surface 
+eMMC  /dev/mmcblk0 
+SSD      /dev/nvme0n1
+
+

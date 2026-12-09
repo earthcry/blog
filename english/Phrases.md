@@ -1,0 +1,2 @@
+1. farm：可作及物或不及物动词，泛指“耕种；务农”，侧重整体的农业生产活动，如“He farms 200 acres.”（他耕种200英亩土地）、“She farms in the countryside.”（她在农村务农）。2. till：及物动词，意为“耕（地）”，强调用工具翻耕土地以准备种植的动作，如“The farmer tills the soil every spring.”（农民每年春天耕地）。3. sow：及物动词，意为“播种”，直接宾语通常是种子，指将种子播撒到土壤中的动作，如“Sow the seeds in rows.”（成行播种）。4. cultivate：及物动词，意为“耕作；栽培”，侧重对植物的照料、培育过程（如施肥、除草等），也可用于抽象意义“培养”，如“Cultivate rice in the paddy field.”（在稻田里种水稻）、“Cultivate good habits.”（培养好习惯）。
+2. 

@@ -18,6 +18,8 @@ termux
 imagetoolbox
 aves
 firefox 
+https://ftp.mozilla.org/pub/fenix/releases/
+https://www.baidu.com/s?ie=utf-8&wd=%s
 kiwi
 pdfgear
 materialfiles
