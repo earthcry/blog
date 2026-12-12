@@ -1,7 +1,9 @@
 
 
+### GRUB2 官网
+ https://www.gnu.org/software/grub/‌
 
-
+国内镜像站 GNU 目录下载。
 
 
 

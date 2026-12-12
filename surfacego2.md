@@ -1,4 +1,20 @@
-# Surface Go 验机检查项。
+
+
+
+### Grub 引导安装 ISO 文件
+
+
+grub> set root=(hd0,gpt3)
+grub> set isofile=/deepin.iso
+grub> loopback loop $isofile
+grub> linux (loop)/live/vmlinuz-6.6 boot=live findiso=$isofile
+grub> initrd (loop)/live/initrd-6.6
+grub> boot
+
+
+
+
+## Surface Go 验机检查项。
 
 自带 U 盘，全程录像。
 
@@ -60,7 +76,7 @@ MediaCreationtool
 
 ### 2.2 关闭 BitLocker 和 Secure Boot 的顺序问题
 
-Surface 设备出厂默认开启“设备加密”，也就是 BitLocker。很多教程告诉你要关 Secure Boot，但没说顺序，结果一堆人折腾完以后 Windows 直接弹恢复密钥界面，要输入 48 位密钥才能进系统。
+Surface 设备出厂默认开启“设备加密”，也就是 BitLocker驱动器加密配置工具。很多教程告诉你要关 Secure Boot，但没说顺序，结果一堆人折腾完以后 Windows 直接弹恢复密钥界面，要输入 48 位密钥才能进系统。
 正确顺序分三步：先在 Windows 里彻底解密，再关闭 Secure Boot，然后重新启动确认 Windows 正常。
 在 Windows 里以管理员身份打开 PowerShell，输入：
 ```
@@ -71,6 +87,48 @@ manage-bde -status C:
 ```
 它会开始解密 C 盘，这个过程需要一段时间。用 manage-bde -status 查看状态，直到 Conversion Status 显示为 Fully Decrypted ，再往下走。如果把 BitLocker 关掉后重启 Windows 出现要求恢复密钥的情况，大概率是只做了“暂停保护”而没真正解密。
 注意：BitLocker 未解密时，Ubuntu 的安装器在手动分区里能看到 Windows 分区，但无法读取里面的文件，而且如果你在后面操作中动过 EFI 分区，Windows 很可能直接进不了系统。所以解密和备份永远放在最前面。
+
+win10怎么将命令提示符或PowerShell命令输出保存到txt文本文件?
+command > D:\output.txt | type D:\output.txt
+
+
+在使用 Windows 10 操作系统时，将 PowerShell 或「命令提示符」的输出内容保存到文本文件，在许多情况下都能够派上大用场。例如，当您在用命令进行 Troubleshooting 时，将命令输出保存到 TXT 中进行分析会比较方便，也便于提交给其它 IT Pro 请求帮助。
+
+虽然在新版 Windows 10 中，用户已经可以非常方便在 CMD 或 PowerShell 窗口中对选定内容进行复制、粘贴，但步骤也多了不是？下面就为大家介绍，如何将「命令提示符」或 PowerShell 命令结果直接重定向输出到 TXT 文本文件。
+
+
+
+将「命令提示符」命令输出保存到文本文件
+要将「命令提示符」输出结果保存到文本文件，请使用以下步骤：
+
+1、在「开始」菜单中搜索 cmd——右击「命令提示符」——选择「以管理员身份运行」
+
+2、执行以下命令以将输出保存到文本文件：
+
+command > D:\output.txt
+上述示例中 command 代表您所执行的命令， > 表示输出符号， D:\output.txt 表示要输出到的文本文件路径。
+
+3、使用步骤 2 的方法时，命令输出将不再打印到 CMD 窗口中，如果想同时在屏幕中打印出来，可以使用以下命令：
+
+command > D:\output.txt | type D:\output.txt
+
+
+将PowerShell命令输出保存到文本文件
+要将 PowerShell 命令执行结果保存到文本文件，请使用以下步骤：
+
+1、使用 Windows + X 快捷键打开快捷菜单——选择 Windows PowerShell（管理员）
+
+2、执行以下命令以将输出保存到文本文件：
+
+command | Out-File -FilePath D:\output.txt
+
+
+上述示例中 command 代表您所执行的命令， D:\output.txt 表示要输出到的文本文件路径。
+
+3、我们可以通过以下命令在屏幕上打印出上述命令保存到文本文件中的内容：
+
+Get-Content -Path D:\output.txt
+
 
 ### 关闭 Windows 的快速启动
 

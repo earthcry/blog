@@ -136,4 +136,6 @@ https://www.baidu.com/s?ie=utf-8&wd=%s
 eMMC  /dev/mmcblk0 
 SSD      /dev/nvme0n1
 
-
+- tftpd-hpa/atftpd
+- isc-dhcp-server
+ /etc/dhcp/dhcpd.conf
