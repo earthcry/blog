@@ -138,4 +138,11 @@ SSD      /dev/nvme0n1
 
 - tftpd-hpa/atftpd
 - isc-dhcp-server
+- 
+
  /etc/dhcp/dhcpd.conf
+ 
+
+
+
+

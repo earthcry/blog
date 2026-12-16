@@ -331,7 +331,7 @@ graph LR
 ## Admonition Extension
 Create block-styled side content.  
 Use one of these qualifiers to select the icon and the block color: abstract, summary, tldr, bug, danger, error, example, snippet, failure, fail, missing, question, help, faq, info, todo, note, seealso, quote, cite, success, check, done, tip, hint, important, warning, caution, attention.
-
+#warning
 !!! warning 'Optional Title'
     Block-Styled Side Content with **Markdown support**
 

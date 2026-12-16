@@ -1,5 +1,35 @@
 
+# Surface GO 2
+#surface 
+别把“Surface”当统一标准，Laptop、Pro、Go、Ultra定位差异极大——Laptop重均衡与质感，Pro重便携与手写生态，Go重续航与移动性，Ultra重AI算力与形态创新。同一品牌下，它们用的材料、散热、屏幕、甚至主板供电方案都完全不同，必须按使用场景反向锁定系列。
 
+## UEFI
+#efi #uefi
+唯一的统一可扩展固件接口
+- hd boot :
+- efi setup boot : 长按volume+/up + 点按power 
+- usb disk boot : volume-/down + power 
+- usb eth pxe boot : ↑
+
+### 打开 Surface UEFI 菜单
+https://learn.microsoft.com/zh-cn/surface/manage-surface-uefi-settings
+
+若要在系统启动期间调整 UEFI 设置，请执行以下操作：
+1. 关闭 Surface，然后等待大约 10 秒钟以确保其处于关闭状态。
+2. 长按音量 增大 按钮，同时按下并松开 电源 按钮。
+3. 当屏幕上显示 Microsoft 或 Surface 徽标时，继续按住调 高音量 按钮，直到出现 UEFI 屏幕。
+
+
+### 若要从备用启动设备启动，请执行以下操作：
+
+1. 确保 Surface 设备的电源已关闭。
+2. 长按降低音量按钮。按下并释放电源按钮。
+3. 系统开始从以太网适配器或 USB 存储启动后，释放“ 调低音量 ”按钮。
+
+ !!! warning "注意"
+        除了以太网适配器外，还必须将键盘连接到 Surface 设备才能进入预安装环境并导航部署向导。
+
+网络启动对surface 就别想了，太麻烦。
 
 ### Grub 引导安装 ISO 文件
 
@@ -66,14 +96,15 @@ Surface Go 2	24W	30W	型号 1735 或 1736i。 24W (15 伏 @ 1.6 安培)
 保修期通常从购买日起算，中国大陆正规渠道销售的 Surface 至少有一年有限保修，具体截止日期以官方查询结果为准
 
 
-### 下载Windows 10.ISO 
-
+### Install windows
+#install windows
+下载Windows 10.ISO 
 MediaCreationtool
 
-
+load iso , and install
 
 ## Surface Go 2 安装 Ubuntu 20.04 双系统与驱动配置完全指南
-
+#install linux
 ### 2.2 关闭 BitLocker 和 Secure Boot 的顺序问题
 
 Surface 设备出厂默认开启“设备加密”，也就是 BitLocker驱动器加密配置工具。很多教程告诉你要关 Secure Boot，但没说顺序，结果一堆人折腾完以后 Windows 直接弹恢复密钥界面，要输入 48 位密钥才能进系统。
@@ -88,47 +119,7 @@ manage-bde -status C:
 它会开始解密 C 盘，这个过程需要一段时间。用 manage-bde -status 查看状态，直到 Conversion Status 显示为 Fully Decrypted ，再往下走。如果把 BitLocker 关掉后重启 Windows 出现要求恢复密钥的情况，大概率是只做了“暂停保护”而没真正解密。
 注意：BitLocker 未解密时，Ubuntu 的安装器在手动分区里能看到 Windows 分区，但无法读取里面的文件，而且如果你在后面操作中动过 EFI 分区，Windows 很可能直接进不了系统。所以解密和备份永远放在最前面。
 
-win10怎么将命令提示符或PowerShell命令输出保存到txt文本文件?
-command > D:\output.txt | type D:\output.txt
-
-
-在使用 Windows 10 操作系统时，将 PowerShell 或「命令提示符」的输出内容保存到文本文件，在许多情况下都能够派上大用场。例如，当您在用命令进行 Troubleshooting 时，将命令输出保存到 TXT 中进行分析会比较方便，也便于提交给其它 IT Pro 请求帮助。
-
-虽然在新版 Windows 10 中，用户已经可以非常方便在 CMD 或 PowerShell 窗口中对选定内容进行复制、粘贴，但步骤也多了不是？下面就为大家介绍，如何将「命令提示符」或 PowerShell 命令结果直接重定向输出到 TXT 文本文件。
-
-
-
-将「命令提示符」命令输出保存到文本文件
-要将「命令提示符」输出结果保存到文本文件，请使用以下步骤：
-
-1、在「开始」菜单中搜索 cmd——右击「命令提示符」——选择「以管理员身份运行」
-
-2、执行以下命令以将输出保存到文本文件：
-
-command > D:\output.txt
-上述示例中 command 代表您所执行的命令， > 表示输出符号， D:\output.txt 表示要输出到的文本文件路径。
-
-3、使用步骤 2 的方法时，命令输出将不再打印到 CMD 窗口中，如果想同时在屏幕中打印出来，可以使用以下命令：
-
-command > D:\output.txt | type D:\output.txt
-
-
-将PowerShell命令输出保存到文本文件
-要将 PowerShell 命令执行结果保存到文本文件，请使用以下步骤：
-
-1、使用 Windows + X 快捷键打开快捷菜单——选择 Windows PowerShell（管理员）
-
-2、执行以下命令以将输出保存到文本文件：
-
-command | Out-File -FilePath D:\output.txt
-
-
-上述示例中 command 代表您所执行的命令， D:\output.txt 表示要输出到的文本文件路径。
-
-3、我们可以通过以下命令在屏幕上打印出上述命令保存到文本文件中的内容：
-
-Get-Content -Path D:\output.txt
-
+输出显示内容到文本[print2txt](../windows/print2txt.md)
 
 ### 关闭 Windows 的快速启动
 
@@ -145,7 +136,9 @@ powercfg /h off
 2.3 下载镜像和制作启动 U 盘\nUbuntu 20.04 的镜像下载地址很好找，官方 releases 页面有 20.04.6 的 ISO。如果官方下载速度不理想，用国内高校镜像站也可以，比如清华镜像源，路径里选择 20.04.6 目录下的 ubuntu-20.04.6-desktop-amd64.iso ，大概 2.5GB 左右。\n\n制作启动盘我用过 Rufus 和 balenaEtcher，两者都能成功。Rufus 在写入时可能会提示\"将使用 DD 镜像模式写入\"，选 Yes 就好。如果 U 盘无法引导，重写一次，换 DD 模式，往往能解决。
 最好准备一个 USB Hub 和一个 USB 有线键盘。
 
-2.4 Surface UEFI 设置：关 Secure Boot、开 USB 启动\nSurface Go 2 进入 UEFI 有几种方式：在 Windows 下执行 shutdown /r /fw /t 0 ，或者关机后按住\"音量加号\"不放，再按一下电源键。进入 UEFI 后，重点改两处：\n\nSecurity -> Secure Boot -> 设为 Disabled\nBoot configuration -> 确保 USB 启动是开启状态\n关掉 Secure Boot 是为了避免第三方内核签名问题。linux-surface 内核虽然也提供 Secure Boot 的 MOK 方案，
+2.4 Surface UEFI 设置：关 Secure Boot、开 USB 启动\nSurface Go 2 进入 UEFI 有几种方式：在 Windows 下执行 
+```shutdown /r /fw /t 0 ```
+，或者关机后按住\"音量加号\"不放，再按一下电源键。进入 UEFI 后，重点改两处：\n\nSecurity -> Secure Boot -> 设为 Disabled\nBoot configuration -> 确保 USB 启动是开启状态\n关掉 Secure Boot 是为了避免第三方内核签名问题。linux-surface 内核虽然也提供 Secure Boot 的 MOK 方案，
 
 
 3. 双系统安装实操：分区方案和引导修复

@@ -1,0 +1,9 @@
+- grub
+- ubuntu 20.4.6
+    - fcitx5-table-wubi
+- datasrv
+    - caldav
+    - git
+    - rustfs/openlist/raidrive
+- nura
+- 
