@@ -7,6 +7,79 @@
 国内镜像站 GNU 目录下载。
 
 
+### Install grub2 on Windows 
+在 Windows 环境下，无法直接通过原生命令行（CMD/PowerShell）安装原生的 GRUB2。GRUB2是专为 Linux/Unix 设计的引导加载程序。若需在 Windows 上实现 GRUB2 引导功能（通常用于多系统引导或硬盘安装 Linux），必须借助第三方工具将 GRUB2 封装为 Windows 可执行文件或通过模拟环境运行。
+
+WSL2（Windows Subsystem for Linux 2）虽然提供了完整的 Linux 内核兼容性，但在涉及底层硬件控制、引导加载程序（如 GRUB2）安装及特定系统级操作时存在显著局限。
+WSL2 局限	WSL2 虽可安装 grub-pc 包，但无法直接操作物理硬盘的 MBR/EFI 来引导宿主机 Windows。	sudo apt install grub-pc (仅用于学习语法)	1
+
+若您的目标是安装 GRUB2 以引导物理机，请放弃在 WSL2中尝试，直接使用 Linux Live USB是唯一可靠方案。若用于应用开发，请将代码存放在 WSL2 原生文件系统（ext4）中以获得最佳性能，并注意网络防火墙配置 
+总结建议
+### 方案一：使用 (WSL2 + easybcd/easyuefi) | bootice1.3.4.0
+windows环境方案
+
+### 方案二：使用LiveCD 修复/安装（间接方式）
+Linux 环境方案
+若目的是修复双系统引导或正式安装 GRUB2 到 EFI 分区，通常需要在 Linux 环境中执行命令，Windows 仅作为宿主。
+
+场景	操作流程	核心命令 (Linux 环境)	来源依据
+双系统修复	1. 制作 Ubuntu/Fedora LiveUSB
+2. 启动进入 Live 环境
+3. 挂载原系统分区并 chroot
+4. 重装 GRUB2 到 EFI 或 MBR	mount /dev/sdXn /mnt
+grub-install --target=x86_64-efi
+update-grub	15
+
+LiveCD 修复 GRUB2 的标准脚本流程：
+```
+#!/bin/bash
+#假设 /dev/sda1 是 Linux 根分区，/dev/sda2 是 EFI 分区
+#1. 挂载根分区
+mount /dev/sda1 /mnt
+#2. 挂载必要的虚拟文件系统
+mount --bind /dev /mnt/dev
+mount --bind /proc /mnt/proc
+mount --bind /sys /mnt/sys
+#3. 如果是 UEFI 系统，挂载 EFI 分区
+mount /dev/sda2 /mnt/boot/efi
+#4. 切换根环境
+chroot /mnt
+#5. 重新安装 GRUB2
+#/BIOS 模式:
+grub-install /dev/sda
+#/UEFI 模式:
+grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=GRUB
+#6. 生成配置文件
+update-grub
+#7. 退出并重启
+exit
+reboot
+```
+
+
+### 分区引导 Grub2 安装
+#grub2install#grub2win
+
+Grub2安装生成的路径及文件结构
+- 启动菜单: /boot/grub/grub.cfg       手动添加
+- 启动模块: /boot/grub/x86_64-efi或i386-pc/i386-efi    
+- 启动模式文件: /efi/boot/grubx64.efi或grubia32.efi       （若MBR则无）
+
+小知识：
+1、    MBR硬盘在grub2安装过程会向主引导记录写入启动程序，所以第一分区前要预留足够的空闲空间（10M），否则会提示“无法写入”等错误。
+2、    GPT(UEFI)硬盘默认启动esp分区中的/efi/boot/bootx64.efi或bootia32.efi。
+
+Install：
+1. copy
+2. grub-install 程序构建
+wmic diskdrive list brief 
+MBR:
+```grub-install.exe --target=i386-pc --boot-directory=w:\boot  \\.\PHYSICALDRIVE0```
+UEFI32:
+```grub-install.exe --target=i386-efi --efi-directory=w: --boot-directory=w:\boot --removable```
+UEFI64:
+```grub-install.exe --target=x86_64-efi  --efi-directory=w: --boot-directory=w:\boot  --removable```
+
 ## CSDN' s Grub2 教程
 
 
@@ -76,6 +149,7 @@ GRUB2是GRUB（Grand Unified Bootloader）的重大革新版本，它模块化�
         cat /etc/fstab : mounted uuid and devices dir.
     df -Th : virtual mount dir
     parted -l : start end, partiton table, file system type
+    find /boot -name 'grub.cfg' 
 
 3.2 准备一个“救命”的Live环境\n永远不要在唯一的、正在运行的系统上直接操作其引导器，尤其是新手。你需要一个“外部工作台”。live.iso ventoy.usb
 

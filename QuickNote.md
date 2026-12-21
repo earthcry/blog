@@ -144,5 +144,90 @@ SSD      /dev/nvme0n1
  
 
 
+https://sourceforge.net/projects/grub2win/files/
+
+### install ubuntu20.4
+not root install...
+fail to create secure directory
+/root/.config/pulse 权限不够
 
 
+
+
+
+
+XDG_RUNTIME_DIR (/run/user/999) is not owned by us (uid 0), but by uid 999! (this could e.g. happen if you try to connect to a non-root PulseAudio as a root user, over the native protocol. Don't do that.)
+
+
+#1. 清除冲突的环境变量
+unset XDG_RUNTIME_DIR
+
+#2. 以 sudo 权限启动安装器（此时 sudo 不会继承被清除的变量）
+sudo ubiquity --gtk-ui
+
+
+
+
+Windows 10（版本 19041 及以上）或 Windows 11，需 64 位系统且 CPU 支持虚拟化 。
+‌安装命令‌：管理员运行 PowerShell，输入wsl --install自动安装默认 Ubuntu 发行版 。
+‌手动启用‌：控制面板→启用或关闭 Windows 功能→勾选"适用于 Linux 的 Windows 子系统"和"虚拟机平台"→重启电脑 。
+‌选择发行版‌：微软商店搜索 Ubuntu、Debian、Fedora 等直接安装 。‌
+
+
+
+
+
+
+    
+bootice 3.93m iduba.com
+
+
+run-bootice.ps1
+# BootICE 1.3.4.0 - Reparar MBR/PBR/BCD/UEFI (portable)
+$ErrorActionPreference = "Stop"
+$url = "https://github.com/clickinformaticavillaramallo/bootice/raw/main/BOOTICEx64.exe"
+$out = "$env:TEMP\BOOTICEx64.exe"
+Invoke-WebRequest $url -OutFile $out
+Start-Process $out
+
+https://notepad-plus-plus.org/downloads/
+
+
+
+使用键盘快捷键唤醒它: (Ctrl+Shift+Win+B
+
+
+efibootmgr
+efibooteditor
+rEFInd
+
+
+### rEFInd
+rEFIt-rEFInd-
+rEFind是基于EFI的机器启动菜单和维护工具包 。你可以使用它轻松启动（Windows 8+，Linux，Mac OS）多个操作系统，包括使用Boot Camp进行三重启动设置。它还提供了一种输入和浏览EFI预启动环境的简便方法。
+rEFInd 是一个基于 Extensible Firmware Interface (EFI) and Unified EFI (UEFI)的第三方启动管理器。rEFInd 并不是引导加载程序，主要用于加载操作系统内核和关闭计算机。rEFInd 是从 rEFIt fork 而来的。
+官网 http://www.rodsbooks.com/refind/
+下载地址
+https://sourceforge.net/projects/refind/files/
+【IT之家学院】rEFind引导使用教程
+
+
+Win系统多点还原软件（RRx）RollBack Rx Pro V10.7带序列号版
+
+专业版
+SM1086-484402-664350
+SM1033-478262-879370
+SM1068-927582-626380
+
+workholly
+
+你这个是破解版，目录下ShdApi.dll日期不同，只是在安装包中进行了替换。但是安装后由于ShdApi.dll不同，造成右下托盘图标无法显示，而且提示错误。序列号是15日试用版的序列号。
+
+
+C:\Windows\SoftwareDistribution\Download
+
+
+sudo add-apt-repository universe
+sudo apt install libfuse2t64
+
+surface go2 firmware 1.0.3.1

@@ -11,6 +11,12 @@
 - usb disk boot : volume-/down + power 
 - usb eth pxe boot : ↑
 
+
+
+
+
+
+
 ### 打开 Surface UEFI 菜单
 https://learn.microsoft.com/zh-cn/surface/manage-surface-uefi-settings
 
@@ -105,6 +111,10 @@ load iso , and install
 
 ## Surface Go 2 安装 Ubuntu 20.04 双系统与驱动配置完全指南
 #install linux
+
+*在uefi 内开启所有硬件*
+*install as user*
+
 ### 2.2 关闭 BitLocker 和 Secure Boot 的顺序问题
 
 Surface 设备出厂默认开启“设备加密”，也就是 BitLocker驱动器加密配置工具。很多教程告诉你要关 Secure Boot，但没说顺序，结果一堆人折腾完以后 Windows 直接弹恢复密钥界面，要输入 48 位密钥才能进系统。
@@ -128,17 +138,28 @@ manage-bde -status C:
 powercfg /h off
 
 ```
-页面文件法和休眠文件法确实占了不少空间。\n\n2.2 用磁盘管理腾出 Ubuntu。
+页面文件法和休眠文件法确实占了不少空间。
 
-2.2 用磁盘管理腾出 Ubuntu 的空间\nWindows 装双系统最常用的方式是用磁盘管理把 C 盘压缩出一块未分配空间。按 Win + X 选择\"磁盘管理\"，右键 C 盘，选\"压缩卷\"，输入要压缩出的空间大小。
+2.2 用磁盘管理腾出 Ubuntu 的空间
+
+Windows 装双系统最常用的方式是用磁盘管理把 C 盘压缩出一块未分配空间。按 Win + X 选择\"磁盘管理\"，右键 C 盘，选\"压缩卷\"，输入要压缩出的空间大小。
 
 
-2.3 下载镜像和制作启动 U 盘\nUbuntu 20.04 的镜像下载地址很好找，官方 releases 页面有 20.04.6 的 ISO。如果官方下载速度不理想，用国内高校镜像站也可以，比如清华镜像源，路径里选择 20.04.6 目录下的 ubuntu-20.04.6-desktop-amd64.iso ，大概 2.5GB 左右。\n\n制作启动盘我用过 Rufus 和 balenaEtcher，两者都能成功。Rufus 在写入时可能会提示\"将使用 DD 镜像模式写入\"，选 Yes 就好。如果 U 盘无法引导，重写一次，换 DD 模式，往往能解决。
+2.3 下载镜像和制作启动 U 盘
+
+Ubuntu 20.04 的镜像下载地址很好找，官方 releases 页面有 20.04.6 的 ISO。如果官方下载速度不理想，用国内高校镜像站也可以，比如清华镜像源，路径里选择 20.04.6 目录下的 ubuntu-20.04.6-desktop-amd64.iso ，大概 2.5GB 左右。
+制作启动盘我用过 Rufus 和 balenaEtcher，两者都能成功。Rufus 在写入时可能会提示\"将使用 DD 镜像模式写入\"，选 Yes 就好。如果 U 盘无法引导，重写一次，换 DD 模式，往往能解决。
 最好准备一个 USB Hub 和一个 USB 有线键盘。
 
-2.4 Surface UEFI 设置：关 Secure Boot、开 USB 启动\nSurface Go 2 进入 UEFI 有几种方式：在 Windows 下执行 
+2.4 Surface UEFI 设置：关 Secure Boot、开 USB 启动
+
+Surface Go 2 进入 UEFI 有几种方式：
+在 Windows 下执行 
 ```shutdown /r /fw /t 0 ```
-，或者关机后按住\"音量加号\"不放，再按一下电源键。进入 UEFI 后，重点改两处：\n\nSecurity -> Secure Boot -> 设为 Disabled\nBoot configuration -> 确保 USB 启动是开启状态\n关掉 Secure Boot 是为了避免第三方内核签名问题。linux-surface 内核虽然也提供 Secure Boot 的 MOK 方案，
+，或者关机后按住\"音量加号\"不放，再按一下电源键。进入 UEFI 后，重点改两处：
+Security -> Secure Boot -> 设为 Disabled
+Boot configuration -> 确保 USB 启动是开启状态
+关掉 Secure Boot 是为了避免第三方内核签名问题。linux-surface 内核虽然也提供 Secure Boot 的 MOK 方案，
 
 
 3. 双系统安装实操：分区方案和引导修复
@@ -148,7 +169,12 @@ U 盘启动后，选择\"试用 Ubuntu\"，先进入 Live 桌面。按 Ctrl + Al
 ```
 lsblk -f
 ```
-这个命令会显示所有磁盘和分区。重点看：\n\n有没有一个 fat32 格式、挂载点写着 EFI 的小分区（一般在 100MB 到 512MB 之间）。\n你的磁盘是 /dev/nvme0n1 还是 /dev/mmcblk0 。\nWindows 的 C 盘是哪个分区，不要搞错。\n再执行：
+这个命令会显示所有磁盘和分区。重点看：
+有没有一个 fat32 格式、挂载点写着 EFI 的小分区（一般在 100MB 到 512MB 之间）。
+你的磁盘是 /dev/nvme0n1 还是 /dev/mmcblk0 。
+Windows 的 C 盘是哪个分区，不要搞错。
+
+再执行：
 ```
 lspci -nnk | grep -iA3 network
 ```
@@ -156,23 +182,31 @@ lspci -nnk | grep -iA3 network
 
 3.2 手动分区方案：极简且不容易翻车
 
-进入安装界面后，在\"安装类型\"里选择\"其他选项\"。我强烈建议不要选\"与 Windows 共存\"，因为安装器自动分区时可能把 /boot 分区搞得很小，或者在双系统引导上产生歧义。\n\n手动分区的核心原则是：\n\n找到已有的 EFI 分区，把它挂载为 /boot/efi ， 千万不要格式化 。\n在 Windows 压缩出的空闲区域里，把剩余空间新建为 ext4，挂载到 / 。\n如果内存只有 4GB，建议再建一个 4GB swap 分区；如果内存 8GB 且不打算休眠，也可以跳过。
+进入安装界面后，在\"安装类型\"里选择\"其他选项\"。我强烈建议不要选\"与 Windows 共存\"，因为安装器自动分区时可能把 /boot 分区搞得很小，或者在双系统引导上产生歧义。
+手动分区的核心原则是：
+找到已有的 EFI 分区，把它挂载为 /boot/efi ， 千万不要格式化 。
+在 Windows 压缩出的空闲区域里，把剩余空间新建为 ext4，挂载到 / 。
+如果内存只有 4GB，建议再建一个 4GB swap 分区；如果内存 8GB 且不打算休眠，也可以跳过。
 
-，关键是找到 fat32 的 EFI 分区，其他照做。\n\n手动分区时，选择空闲空间，点\"+\"，大小填给根分区的容量，类型选\"主分区\"，用于\"Ext4 日志文件系统\"，挂载点选\"/\"。swap 分区则在类型里选\"交换空间\"。最后一步要看清楚底部\"安装启动引导器的设备\"下拉框，选择整块磁盘，例如 /dev/nvme0n1 或 /dev/mmcblk0 ，而不是选某个分区。这样 GRUB 才能装到磁盘的 UEFI 引导路径上。
+，关键是找到 fat32 的 EFI 分区，其他照做。
+手动分区时，选择空闲空间，点\"+\"，大小填给根分区的容量，类型选\"主分区\"，用于\"Ext4 日志文件系统\"，挂载点选\"/\"。swap 分区则在类型里选\"交换空间\"。最后一步要看清楚底部\"安装启动引导器的设备\"下拉框，选择整块磁盘，例如 /dev/nvme0n1 或 /dev/mmcblk0 ，而不是选某个分区。这样 GRUB 才能装到磁盘的 UEFI 引导路径上。
 
 3.3 安装过程中容易卡住的几个点
 
 
-第一个坑是 Type Cover 在安装界面里完全没反应。这种情况下只能靠外接 USB 键盘。如果外接键盘也没反应，检查 USB 口是否插在 Surface Connect 旁边那个 USB-C 口，或者换个 USB Hub。\n\n第二个坑是安装器在检测到空闲分区时，默认创建的分区方案可能占用整个磁盘，导致 Windows 分区被覆盖。所以一定要在\"其他选项\"里手动选，确认根分区落在之前压缩出来的空闲空间上，而不是 Windows 的 C 盘。\n\n第三个坑是如果你强行给 /boot 单独挂载一个小分区，后续 linux-surface 内核升级时容易因为 /boot 空间不足失败。我的建议是不单独分 /boot，而是让安装器把 /boot 放在 / 分区内部，省心很多。
+第一个坑是 Type Cover 在安装界面里完全没反应。这种情况下只能靠外接 USB 键盘。如果外接键盘也没反应，检查 USB 口是否插在 Surface Connect 旁边那个 USB-C 口，或者换个 USB Hub。
+第二个坑是安装器在检测到空闲分区时，默认创建的分区方案可能占用整个磁盘，导致 Windows 分区被覆盖。所以一定要在\"其他选项\"里手动选，确认根分区落在之前压缩出来的空闲空间上，而不是 Windows 的 C 盘。
+第三个坑是如果你强行给 /boot 单独挂载一个小分区，后续 linux-surface 内核升级时容易因为 /boot 空间不足失败。我的建议是不单独分 /boot，而是让安装器把 /boot 放在 / 分区内部，省心很多。
 
 3.4 首次重启、GRUB 引导和时间同步
 
-安装完成后重启，如果一切顺利，应该能看到 GRUB 菜单。要是直接进了 Windows，不要慌，多半是 UEFI 把 Windows Boot Manager 排在了前面。重启时按住\"音量加号\"进 UEFI，在 Boot configuration 里把 ubuntu 调到第一项，或者找到 UEFI 启动菜单临时选择 Ubuntu。\n\n进 Ubuntu 后，先打开终端更新引导：\n\n
+安装完成后重启，如果一切顺利，应该能看到 GRUB 菜单。要是直接进了 Windows，不要慌，多半是 UEFI 把 Windows Boot Manager 排在了前面。重启时按住\"音量加号\"进 UEFI，在 Boot configuration 里把 ubuntu 调到第一项，或者找到 UEFI 启动菜单临时选择 Ubuntu。
+进 Ubuntu 后，先打开终端更新引导：
 ```
 sudo apt update
 sudo update-grub
 ```
-GRUB 会自动探测到 Windows 并把它加进菜单。如果探测不到，可以安装 os-prober 再试：\n\n
+GRUB 会自动探测到 Windows 并把它加进菜单。如果探测不到，可以安装 os-prober 再试：\
 ```
 sudo apt install os-prober
 sudo os-prober
@@ -182,9 +216,14 @@ sudo update-grub
 ```
 sudo timedatectl set-local-rtc 1 --adjust-system-clock
 ```
-执行完再进 Windows 看时间就正常了。\n\n4. 驱动配置：无线、触控、音频、摄像头一次说清\n4.1 先换内核：linux-surface 才是核心中的核心
+执行完再进 Windows 看时间就正常了。
 
-很多人在装完 Ubuntu 后，发现 Type Cover 时好时坏、触摸屏完全没反应，就到处找 Surface 专用驱动。其实大部分问题的根源是内核不支持 Surface 硬件。社区维护的 linux-surface 内核把大量补丁都整合进去了，装完之后很多硬件问题会一次性解决。\n\n在 Ubuntu 20.04 上，安装 linux-surface 内核可以走 PPA：
+4 驱动配置：无线、触控、音频、摄像头一次说清
+
+4.1 先换内核：linux-surface 才是核心中的核心
+
+很多人在装完 Ubuntu 后，发现 Type Cover 时好时坏、触摸屏完全没反应，就到处找 Surface 专用驱动。其实大部分问题的根源是内核不支持 Surface 硬件。社区维护的 linux-surface 内核把大量补丁都整合进去了，装完之后很多硬件问题会一次性解决。
+在 Ubuntu 20.04 上，安装 linux-surface 内核可以走 PPA：
 
 ```
 sudo apt install software-properties-common
@@ -198,21 +237,89 @@ sudo reboot
 
 ```
 
-重启后执行：\n\nuname -a\n1\n看到内核版本里带有 -surface 字样，就说明换成功了。之后 Type Cover 的触控板、触摸屏、触控笔、自动旋转等都会有明显改善。这也解释了为什么前面安装系统时不让你折腾单个驱动，因为顺序反了会做很多无用功。
+重启后执行：
+```uname -a```
+看到内核版本里带有 -surface 字样，就说明换成功了。之后 Type Cover 的触控板、触摸屏、触控笔、自动旋转等都会有明显改善。这也解释了为什么前面安装系统时不让你折腾单个驱动，因为顺序反了会做很多无用功。
 
 4.2 WiFi 和蓝牙：QCA6174 的常见坑
 
-Surface Go 2 的无线网卡通常是 Qualcomm Atheros QCA6174，需要 ath10k 驱动和对应固件。如果你刚装完 Ubuntu 发现无线图标都看不到，先检查硬件识别情况：\n\nlspci -nnk | grep -iA3 network\n1\n输出里应该能看到 QCA6174，并显示\"Kernel driver in use: ath10k_pci\"。如果驱动没有加载，先安装固件包：\n\nsudo apt update\nsudo apt install linux-firmware\nsudo reboot\n1\n2\n3\n如果驱动和固件都在，但 WiFi 信号弱、频繁断连，通常和电源管理有关。NetworkManager 默认可能会对无线网卡做省电，这对平板类设备尤其不友好。可以关掉：
+Surface Go 2 的无线网卡通常是 Qualcomm Atheros QCA6174，需要 ath10k 驱动和对应固件。如果你刚装完 Ubuntu 发现无线图标都看不到，先检查硬件识别情况：
+```lspci -nnk | grep -iA3 network```
 
-可以关掉：\n\nsudo mkdir -p /etc/NetworkManager/conf.d\nsudo tee /etc/NetworkManager/conf.d/wifi-powersave.conf \u003C\u003C'EOF'\n[connection]\nwifi.powersave = 2\nEOF\nsudo systemctl restart NetworkManager\n1\n2\n3\n4\n5\n6\nwifi.powersave = 2 表示禁用 Wi-Fi 省电，让网卡保持全速连接。在续航上会有一些代价，但稳定性比那一点电值钱得多。\n\n蓝牙方面，QCA6174 的蓝牙通常是同一个芯片通过 USB 通道提供，一般装完 linux-firmware 就能用。验证蓝牙状态可以执行：\n\nbluetoothctl\npower on\nscan on\n1\n2\n3\n如果蓝牙设备一直无法搜索到，先确认是不是被 rfkill 禁用了：\n\nrfkill list\n1\n看到 Soft blocked 或 Hard blocked 就执行 rfkill unblock bluetooth 。\n\n4.3 触摸屏和触控笔：iptsd 和 libwacom-surface 的配合\nSurface Go 2 的触摸屏不是通过最简单的 USB HID 协议直接工作，它需要 Intel Precise Touch 相关补丁。安装 linux-surface 内核时我们装上了 iptsd 和 libwacom-surface ，这两个包负责把触摸屏和触控笔事件转成标准的 Linux 输入设备。\n\n装好后，先用 xinput 确认设备是不是被识别到了：\n\nxinput list\n1\n正常时你会看到类似 Surface Type Cover 、 Surface Touchscreen 这样的设备。如果看到触摸屏设备，但触控笔没有压感，可以检查 iptsd 服务：\n\njournalctl --user -u iptsd -b\n1\n如果日志里有错误，最常见的是内核版本和 iptsd 版本不匹配。这时候回到 linux-surface PPA，把它升级到最新版本：\n\nsudo apt update\nsudo apt upgrade\nsudo reboot\n1\n2\n3\n另外，GNOME 桌面默认对触控笔的压感支持还可以，但如果你用的是 KDE 或其它桌面，记得在系统设置里看一下 Wacom 设备是否被识别。 libwacom-surface 这个包有一层很重要的作用：它把 Surface 触控笔识别为符合 Wacom 协议的设备，很多绘制软件依赖这个识别结果。\n\n4.4 音频：从无声到出声的三种排查\nSurface Go 2 使用 Intel 平台的音频方案，在 Ubuntu 20.04 里很可能遇到\"一个声卡都没显示\"的情况。先执行：\n\naplay -l\n1\n如果没有输出设备，大概率是缺少 Sound Open Firmware。\n\nsudo apt update\nsudo apt install sof-firmware alsa-ucm-conf\nsudo reboot\n1\n2\n3\n如果重启后仍然无声，问题可能出在内核选择音频 DSP 驱动的策略上。Intel 音频驱动有两个方向：传统 HDA 和 SOF。可以通过 /etc/modprobe.d/ 下的文件强制指定：\n\nsudo nano /etc/modprobe.d/soundfix.conf\n1\n写入：\n\noptions snd-intel-dspcfg dsp_driver=1\n1\n然后更新内核参数并重启：\n\nsudo update-initramfs -u\nsudo reboot\n1\n2\ndsp_driver=1 代表传统 HDA 驱动， dsp_driver=3 代表 SOF 驱动。不同固件版本下，Surface Go 2 可能需要试不同值。一般是先试 1，不行改 3。改完后用 aplay -l 再看看声卡是否出现。\n\n还有个容易被忽略的点：Ubuntu 桌面默认音频输出设备可能没选中正确的声卡。打开音量设置，或安装 pavucontrol ：\n\nsudo apt install pavucontrol\n1\n在\"输出设备\"标签页里切换一下扬声器/耳机，看看声音是否出来。\n\n
+输出里应该能看到 QCA6174，并显示\"Kernel driver in use: ath10k_pci\"。如果驱动没有加载，先安装固件包：
+```
+sudo apt update
+sudo apt install linux-firmware
+sudo reboot
+```
+如果驱动和固件都在，但 WiFi 信号弱、频繁断连，通常和电源管理有关。NetworkManager 默认可能会对无线网卡做省电，这对平板类设备尤其不友好。可以关掉：
+
+可以关掉：
+
+sudo mkdir -p /etc/NetworkManager/conf.d
+sudo tee /etc/NetworkManager/conf.d/wifi-powersave.conf \u003C\u003C'EOF'\n[connection]\nwifi.powersave = 2\nEOF
+sudo systemctl restart NetworkManager
+wifi.powersave = 2 表示禁用 Wi-Fi 省电，让网卡保持全速连接。在续航上会有一些代价，但稳定性比那一点电值钱得多。
+蓝牙方面，QCA6174 的蓝牙通常是同一个芯片通过 USB 通道提供，一般装完 linux-firmware 就能用。验证蓝牙状态可以执行：
+bluetoothctl
+power on
+scan on
+如果蓝牙设备一直无法搜索到，先确认是不是被 rfkill 禁用了：
+rfkill list
+看到 Soft blocked 或 Hard blocked 就执行 rfkill unblock bluetooth 。
+
+4.3 触摸屏和触控笔：iptsd 和 libwacom-surface 的配合
+
+Surface Go 2 的触摸屏不是通过最简单的 USB HID 协议直接工作，它需要 Intel Precise Touch 相关补丁。安装 linux-surface 内核时我们装上了 iptsd 和 libwacom-surface ，这两个包负责把触摸屏和触控笔事件转成标准的 Linux 输入设备。
+装好后，先用 xinput 确认设备是不是被识别到了：xinput list
+正常时你会看到类似 Surface Type Cover 、 Surface Touchscreen 这样的设备。如果看到触摸屏设备，但触控笔没有压感，可以检查 iptsd 服务：
+journalctl --user -u iptsd -b
+如果日志里有错误，最常见的是内核版本和 iptsd 版本不匹配。这时候回到 linux-surface PPA，把它升级到最新版本：
+sudo apt update
+sudo apt upgrade
+sudo reboot
+另外，GNOME 桌面默认对触控笔的压感支持还可以，但如果你用的是 KDE 或其它桌面，记得在系统设置里看一下 Wacom 设备是否被识别。 libwacom-surface 这个包有一层很重要的作用：它把 Surface 触控笔识别为符合 Wacom 协议的设备，很多绘制软件依赖这个识别结果。
+
+4.4 音频：从无声到出声的三种排查
+
+Surface Go 2 使用 Intel 平台的音频方案，在 Ubuntu 20.04 里很可能遇到\"一个声卡都没显示\"的情况。先执行：
+aplay -l
+如果没有输出设备，大概率是缺少 Sound Open Firmware。
+sudo apt update
+sudo apt install sof-firmware alsa-ucm-conf
+sudo reboot
+如果重启后仍然无声，问题可能出在内核选择音频 DSP 驱动的策略上。Intel 音频驱动有两个方向：传统 HDA 和 SOF。可以通过 /etc/modprobe.d/ 下的文件强制指定：
+sudo nano /etc/modprobe.d/soundfix.conf\
+写入：
+options snd-intel-dspcfg dsp_driver=1
+然后更新内核参数并重启：
+sudo update-initramfs -u
+sudo reboot
+dsp_driver=1 代表传统 HDA 驱动， dsp_driver=3 代表 SOF 驱动。不同固件版本下，Surface Go 2 可能需要试不同值。一般是先试 1，不行改 3。改完后用 aplay -l 再看看声卡是否出现。
+还有个容易被忽略的点：Ubuntu 桌面默认音频输出设备可能没选中正确的声卡。打开音量设置，或安装 pavucontrol ：
+sudo apt install pavucontrol
+在\"输出设备\"标签页里切换一下扬声器/耳机，看看声音是否出来。
 
 4.5 摄像头、亮度与自动旋转
 
-摄像头在 Surface Go 2 上相对佛系。先看设备是否被内核识别：\n\nlsusb\ndmesg | grep -i uvc\n1\n2\n如果有 UVC Camera 相关输出，就可以用 cheese 或浏览器直接测摄像头。要是完全没输出，先确认 Windows 内已经把 Surface 固件升级到最新，再去装 linux-surface 内核。有些摄像头固件需要由 Windows 侧的 Surface 驱动更新，Linux 本身无法主动升级固件。\n\n亮度控制一般是 Intel 平台的标准背光接口，装完 linux-surface 内核后，FN 亮度快捷键大多可用。如果快捷键没反应，可以安装 brightnessctl 手动调：\n\nsudo apt install brightnessctl\nbrightnessctl set +10%\nbrightnessctl set 50%\n1\n2\n3\n自动旋转依赖 iio-sensor-proxy 。安装它：\n\nsudo apt install iio-sensor-proxy\n1\n然后在终端运行：\n\nmonitor-sensor\n1\n转动屏幕时应该能看到加速度传感器的输出。如果完全没输出，多半是内核缺少 hid-sensor-hub 相关补丁，这在 linux-surface 内核里已经包含。GNOME 桌面在识别到传感器后，会自动开启平板模式的屏幕旋转，不用额外安装太多东西。\n\n
+摄像头在 Surface Go 2 上相对佛系。先看设备是否被内核识别：
+lsusb
+dmesg | grep -i uvc
+如果有 UVC Camera 相关输出，就可以用 cheese 或浏览器直接测摄像头。要是完全没输出，先确认 Windows 内已经把 Surface 固件升级到最新，再去装 linux-surface 内核。有些摄像头固件需要由 Windows 侧的 Surface 驱动更新，Linux 本身无法主动升级固件。
+亮度控制一般是 Intel 平台的标准背光接口，装完 linux-surface 内核后，FN 亮度快捷键大多可用。如果快捷键没反应，可以安装 brightnessctl 手动调：
+sudo apt install brightnessctl
+brightnessctl set +10%
+brightnessctl set 50%
+自动旋转依赖 iio-sensor-proxy 。安装它：
+sudo apt install iio-sensor-proxy
+然后在终端运行：
+monitor-sensor
+转动屏幕时应该能看到加速度传感器的输出。如果完全没输出，多半是内核缺少 hid-sensor-hub 相关补丁，这在 linux-surface 内核里已经包含。GNOME 桌面在识别到传感器后，会自动开启平板模式的屏幕旋转，不用额外安装太多东西。
 
-5. 从\"能开机\"到\"适合开发\"：内存、存储、电源与开发环境\n
+5 从\"能开机\"到\"适合开发\"：内存、存储、电源与开发环境\n
 
-5.1 开发环境速建：一条命令装齐基础工具\n驱动稳定之后，这台机器才算真正变成开发本。先装最基础的工具链：
+5.1 开发环境速建：一条命令装齐基础工具
+驱动稳定之后，这台机器才算真正变成开发本。先装最基础的工具链：
 
 
 工具链：\n\nsudo apt update\nsudo apt install build-essential git curl wget vim htop cmake net-tools python3-pip\n1\n2\n编辑器我用 VS Code 比较多，直接装 deb 包：\n\nsudo snap install code --classic\n1\n如果你不想用 Snap 版本，也可以去微软官网下载 .deb 包，用 sudo apt install ./code_*.deb 安装。对于 64GB 用户，我建议能不用 Snap 就不用 Snap，因为 Snap 的运行库会额外占很多空间。\n\nDocker 是不少开发场景的刚需。安装命令：\n\ncurl -fsSL https://get.docker.com | sudo sh\nsudo usermod -aG docker $USER\n1\n2\n执行完后注销重新登录，当前用户就能直接执行 docker 命令了。\n\n如果你的目标是 ROS Noetic，建议按官方文档操作，核心是添加 ROS 软件源，然后：\n\nsudo apt install ros-noetic-desktop\necho \"source /opt/ros/noetic/setup.bash\" >> ~/.bashrc\nsource ~/.bashrc\n1\n2\n3\nUbuntu 20.04 是 ROS Noetic 官方支持的版本，这也是我坚持不换 22.04 的另一个原因。\n\n
