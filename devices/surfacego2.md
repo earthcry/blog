@@ -1,3 +1,24 @@
+### Boot Menu
+🔑 核心步骤：解决 Surface 引导霸权
+#efibootmgr
+
+方案一：在 Windows 中“偷梁换柱”（最推荐）
+原理是直接修改 Windows Boot Manager 的路径，让它指向 rEFInd。这样开机固件以为在启动 Windows，实际拉起的是 rEFInd 菜单。
+重启进入 Windows，以管理员身份打开命令提示符，执行：
+```
+bcdedit /set "{bootmgr}" path \EFI\refind\refind_x64.efi
+```
+\EFI\Microsoft\Boot\bootmgfw.efi
+
+Ubuntu 更新经常会用 GRUB 覆盖引导，建议把 rEFInd 放到 fallback 路径，让固件在找不到原启动项时自动回退到它：
+```
+sudo mvrefind /boot/efi/EFI/refind /boot/efi/EFI/BOOT
+```11
+触摸屏在 rEFInd 菜单中基本无效：这是 Surface Go 2 的已知局限，即使开启 enable_touch 也无济于事。请务必连接键盘（或 Type Cover）用方向键操作。不过社区反馈，注释掉 enable_touch，改为启用 enable_mouse，有时能让触屏以鼠标模式工作，可以尝试。
+
+/EFI/refind/config
+/etc/grub.d/00 and 40
+grub-mkconfig
 
 # Surface GO 2
 #surface 

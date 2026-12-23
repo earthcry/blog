@@ -231,3 +231,12 @@ sudo add-apt-repository universe
 sudo apt install libfuse2t64
 
 surface go2 firmware 1.0.3.1
+
+
+- ubuntu pro
+- man sudo_root
+- sandbox
+    - snap/flatpak docker
+- shortkey
+    - gnome-system-monitor/ctl+alt+end
+- 
